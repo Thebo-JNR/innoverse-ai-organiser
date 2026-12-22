@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from src.ai import call_llm, parse_response
 from src.organise import GROUPS, group_for, next_up
 from src.storage import load_tasks, save_tasks
+from src.style import chips, header, next_card
 
 
 def plain(text: str) -> str:
@@ -32,7 +33,6 @@ SAMPLES = {
     "No owners": "2_voice_note_no_owners.txt",
     "No tasks": "3_no_tasks.txt",
 }
-COLOURS = {"high": "red", "medium": "orange", "low": "green"}
 
 
 def load_sample(filename: str) -> None:
@@ -42,15 +42,15 @@ def load_sample(filename: str) -> None:
 
 def show_task(task: dict) -> None:
     key = task["id"]
-    with st.container(border=True):
+    with st.container(border=True, key=f"card-{key}"):
         left, right = st.columns([5, 1])
         label = plain(task["task"])
         done = left.checkbox(f"~~{label}~~" if task["done"] else f"**{label}**",
                              value=task["done"], key=f"done-{key}")
         due = task["due_date"]
         due = task["due_text"] if due == "TBD" else f"{date.fromisoformat(due):%a %d %b %Y}"
-        left.badge(f"{task['priority'].title()} priority", color=COLOURS[task["priority"]])
-        left.caption(f"👤 {plain(task['owner'])}  ·  📅 {plain(due)}")
+        with left:
+            chips(task["priority"], task["owner"], due)
         if done != task["done"]:
             task["done"] = done
             save_tasks(tasks)
@@ -70,8 +70,7 @@ def show_task(task: dict) -> None:
                 st.rerun()
 
 
-st.title("🗂️ AI Organiser")
-st.caption("Paste messy notes. Get a summary and a clear list of what to do.")
+header()
 tasks = load_tasks()
 today = date.today()
 overview = st.container()  # filled last, so it includes newly added tasks
@@ -126,4 +125,4 @@ with overview:
     third.metric("Need a date", groups.count("Needs a date"), border=True)
     top = next_up(tasks, today)
     if top:
-        st.info(f"**Do this next:** {plain(top['task'])}", icon="👉")
+        next_card(top["task"])
