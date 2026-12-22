@@ -1,0 +1,3 @@
+Notes from the talk: large language models predict text one token at a time.
+The speaker said retrieval helps them answer from a company's own documents.
+The room was full and the coffee was surprisingly good.
