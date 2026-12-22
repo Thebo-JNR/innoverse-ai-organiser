@@ -2,7 +2,7 @@
 
 Paste messy notes and get a short summary and a list of action items, kept in one place across all your notes.
 
-**Live demo:** TODO
+**Live demo:** https://innoverse-ai-organiser-zr2jrrvkbux6p2tzkx2ccj.streamlit.app/
 
 ## Features
 - Summary and action items with owner, due date and priority
